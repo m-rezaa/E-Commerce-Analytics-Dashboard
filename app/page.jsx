@@ -32,5 +32,5 @@ export default function Dashboard(){
  {page==='Reports'&&panel('Export center','Download the filtered sample catalog or print this dashboard',<div className="controls"><button className="primary" onClick={exportCSV}>Download CSV</button><button onClick={()=>window.print()}>Print / Save PDF</button></div>)}
  {page==='Data sources'&&panel('Data ingestion','Frontend preview — no data is uploaded',<><input type="file" accept=".csv,.xlsx,.xls" onChange={e=>setNotice(e.target.files[0]?`Selected: ${e.target.files[0].name}. Import processing is not connected.`:'')}/><p>{notice}</p><div className="controls"><button onClick={()=>setNotice('Shopify integration requires a backend.')}>Shopify</button><button onClick={()=>setNotice('WooCommerce integration requires a backend.')}>WooCommerce</button></div></>)}
  {page==='Settings'&&panel('Workspace settings','Role preview only — not authentication or access control',<div className="controls">{select(role,setRole,['Admin','Store Manager','Data Analyst'])}</div>)}
- <footer>Meridian Intelligence <span>Prototype · All metrics and forecasts are illustrative</span></footer></div></main></div>
+ </div></main></div>
 }
